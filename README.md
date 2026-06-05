@@ -87,7 +87,7 @@ Select:
 /Users/nickdrogaline/Documents/BankAppProject/backend
 ```
 
-The STS project name is `bankapp-api`, and the Spring Boot main class is `com.example.bank.BankApplication`.
+The STS project name is `backend`, and the Spring Boot main class is `com.example.bank.BankApplication`.
 
 ## Open And Close The Frontend
 

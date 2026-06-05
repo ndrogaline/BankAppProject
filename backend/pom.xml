@@ -12,10 +12,10 @@
     </parent>
 
     <groupId>com.example</groupId>
-    <artifactId>bankapp-api</artifactId>
+    <artifactId>backend</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <packaging>jar</packaging>
-    <name>bankapp-api</name>
+    <name>backend</name>
     <description>Full stack bank application API</description>
 
     <properties>
