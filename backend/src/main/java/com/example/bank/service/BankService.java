@@ -21,6 +21,9 @@ import java.math.RoundingMode;
 import java.security.SecureRandom;
 import java.util.Comparator;
 import java.util.List;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -31,15 +34,19 @@ public class BankService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
     private final SecureRandom random = new SecureRandom();
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final String adminUsername;
 
     public BankService(
             CustomerRepository customerRepository,
             AccountRepository accountRepository,
-            TransactionRepository transactionRepository
+            TransactionRepository transactionRepository,
+            @Value("${app.admin.username:admin}") String adminUsername
     ) {
         this.customerRepository = customerRepository;
         this.accountRepository = accountRepository;
         this.transactionRepository = transactionRepository;
+        this.adminUsername = adminUsername;
     }
 
     @Transactional(readOnly = true)
@@ -53,13 +60,22 @@ public class BankService {
     @Transactional
     public CustomerResponse createCustomer(CustomerRequest request) {
         String email = request.email().trim().toLowerCase();
+        String username = request.username().trim().toLowerCase();
         if (customerRepository.existsByEmail(email)) {
             throw new BadRequestException("A customer with that email already exists.");
+        }
+        if (customerRepository.existsByUsername(username)) {
+            throw new BadRequestException("A customer with that username already exists.");
+        }
+        if (adminUsername.trim().toLowerCase().equals(username)) {
+            throw new BadRequestException("That username is reserved for the admin account.");
         }
 
         Customer customer = new Customer();
         customer.setFullName(request.fullName().trim());
         customer.setEmail(email);
+        customer.setUsername(username);
+        customer.setPasswordHash(passwordEncoder.encode(request.password()));
         customer.setPhone(request.phone().trim());
         return toCustomerResponse(customerRepository.save(customer));
     }

@@ -32,11 +32,11 @@ export ADMIN_USERNAME=admin
 export ADMIN_PASSWORD=change_me
 ```
 
-User login uses an existing customer's email and phone number:
+User login uses the username and password created for that customer by an admin:
 
 ```text
-Username: customer email
-Password: customer phone
+Username: customer username
+Password: customer password
 ```
 
 ## Project Structure
@@ -84,7 +84,7 @@ File > Import > Maven > Existing Maven Projects
 Select:
 
 ```text
-/Users/nickdrogaline/Documents/BankProject/backend
+/Users/nickdrogaline/Documents/BankAppProject/backend
 ```
 
 The STS project name is `bankapp-api`, and the Spring Boot main class is `com.example.bank.BankApplication`.

@@ -6,6 +6,8 @@ import com.example.bank.exception.BadRequestException;
 import com.example.bank.model.Customer;
 import com.example.bank.repository.CustomerRepository;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,6 +17,7 @@ public class AuthService {
     private final CustomerRepository customerRepository;
     private final String adminUsername;
     private final String adminPassword;
+    private final PasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
 
     public AuthService(
             CustomerRepository customerRepository,
@@ -39,10 +42,10 @@ public class AuthService {
     }
 
     private AuthResponse userLogin(LoginRequest request) {
-        String email = request.username().trim().toLowerCase();
-        Customer customer = customerRepository.findByEmail(email)
+        String username = request.username().trim().toLowerCase();
+        Customer customer = customerRepository.findByUsername(username)
                 .orElseThrow(() -> new BadRequestException("Invalid user credentials."));
-        if (!customer.getPhone().equals(request.password().trim())) {
+        if (customer.getPasswordHash() == null || !passwordEncoder.matches(request.password(), customer.getPasswordHash())) {
             throw new BadRequestException("Invalid user credentials.");
         }
         return new AuthResponse("USER", customer.getId(), customer.getFullName());

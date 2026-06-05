@@ -103,12 +103,12 @@ function LoginScreen({ onLogin, showToast }) {
 }
 
 function CustomerForm({ onCreate }) {
-  const [form, setForm] = useState({ fullName: "", email: "", phone: "" });
+  const [form, setForm] = useState({ fullName: "", email: "", username: "", password: "", phone: "" });
 
   async function submit(event) {
     event.preventDefault();
     await onCreate(form);
-    setForm({ fullName: "", email: "", phone: "" });
+    setForm({ fullName: "", email: "", username: "", password: "", phone: "" });
   }
 
   return (
@@ -124,6 +124,14 @@ function CustomerForm({ onCreate }) {
       <label>
         Email
         <input autoComplete="email" required type="email" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} />
+      </label>
+      <label>
+        Username
+        <input autoComplete="username" required value={form.username} onChange={(event) => setForm({ ...form, username: event.target.value })} />
+      </label>
+      <label>
+        Password
+        <input autoComplete="new-password" required type="password" value={form.password} onChange={(event) => setForm({ ...form, password: event.target.value })} />
       </label>
       <label>
         Phone
