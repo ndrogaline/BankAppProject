@@ -356,6 +356,25 @@ form button:hover {
   background: var(--accent-dark);
 }
 
+.danger-button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 6px;
+  padding: 0 10px;
+  color: white;
+  background: var(--danger);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.danger-button:hover {
+  background: #8f1d14;
+}
+
 .tabs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

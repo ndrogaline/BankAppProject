@@ -80,6 +80,18 @@ public class BankService {
         return toCustomerResponse(customerRepository.save(customer));
     }
 
+    @Transactional
+    public void deleteCustomer(Long customerId) {
+        Customer customer = customerRepository.findById(customerId)
+                .orElseThrow(() -> new NotFoundException("Customer not found."));
+        List<Account> accounts = accountRepository.findByCustomerId(customer.getId());
+        for (Account account : accounts) {
+            transactionRepository.deleteByAccountId(account.getId());
+        }
+        accountRepository.deleteAll(accounts);
+        customerRepository.delete(customer);
+    }
+
     @Transactional(readOnly = true)
     public List<AccountResponse> getAccounts() {
         return accountRepository.findAll().stream()

@@ -1,4 +1,4 @@
-import { ArrowLeftRight, BadgeDollarSign, Landmark, LayoutDashboard, LogIn, LogOut, Plus, ReceiptText, RefreshCw, Send, UserPlus, Users, WalletCards } from "lucide-react";
+import { ArrowLeftRight, BadgeDollarSign, Landmark, LayoutDashboard, LogIn, LogOut, Plus, ReceiptText, RefreshCw, Send, Trash2, UserPlus, Users, WalletCards } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 const API_BASE = "http://localhost:8080/api";
@@ -307,6 +307,49 @@ function AccountsTable({ accounts, customers, accountFilter, setAccountFilter, i
   );
 }
 
+function CustomersTable({ accounts, customers, onDelete }) {
+  return (
+    <div className="panel table-panel wide">
+      <div className="panel-heading">
+        <h2>Customers</h2>
+        <Users />
+      </div>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Accounts</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {customers.length === 0 && <tr><td colSpan="5">No customers yet.</td></tr>}
+            {customers.map((customer) => {
+              const accountCount = accounts.filter((account) => account.customerId === customer.id).length;
+              return (
+                <tr key={customer.id}>
+                  <td><strong>{customer.fullName}</strong><span className="badge">{customer.id}</span></td>
+                  <td>{customer.email}</td>
+                  <td>{customer.phone}</td>
+                  <td>{accountCount}</td>
+                  <td>
+                    <button className="danger-button" onClick={() => onDelete(customer)} type="button">
+                      <Trash2 />Delete
+                    </button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
 function TransactionsTable({ accounts, ledgerAccount, setLedgerAccount, transactions }) {
   return (
     <div className="panel table-panel wide">
@@ -367,6 +410,7 @@ export default function App() {
   const visiblePanels = useMemo(() => ({
     forms: isAdmin && ["dashboard", "customers", "accounts"].includes(view),
     activity: ["dashboard", "accounts", "transactions"].includes(view),
+    customers: isAdmin && ["dashboard", "customers"].includes(view),
     accounts: (isAdmin || isUser) && ["dashboard", "customers", "accounts"].includes(view),
     transactions: ["dashboard", "transactions"].includes(view)
   }), [isAdmin, isUser, view]);
@@ -446,6 +490,20 @@ export default function App() {
       showToast(message);
     } catch (error) {
       showToast(error.message);
+    }
+  }
+
+  async function deleteCustomer(customer) {
+    if (!window.confirm(`Delete ${customer.fullName} and all associated accounts and transactions?`)) {
+      return;
+    }
+    await runAction(() => api(`/customers/${customer.id}`, { method: "DELETE" }), "Customer deleted");
+    if (String(accountFilter) === String(customer.id)) {
+      setAccountFilter("");
+    }
+    if (accounts.some((account) => account.customerId === customer.id && String(account.id) === String(ledgerAccount))) {
+      setLedgerAccount("");
+      setTransactions([]);
     }
   }
 
@@ -559,6 +617,10 @@ export default function App() {
                   })
                 }), "Transfer complete")}
               />
+            )}
+
+            {visiblePanels.customers && (
+              <CustomersTable accounts={accounts} customers={customers} onDelete={deleteCustomer} />
             )}
 
             {visiblePanels.accounts && (

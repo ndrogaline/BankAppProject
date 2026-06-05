@@ -119,6 +119,7 @@ kill PID_NUMBER
 
 - `GET /api/customers`
 - `POST /api/customers`
+- `DELETE /api/customers/{id}`
 - `GET /api/accounts`
 - `POST /api/accounts`
 - `GET /api/customers/{id}/accounts`
