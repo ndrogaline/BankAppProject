@@ -121,25 +121,8 @@ select {
   text-transform: uppercase;
 }
 
-.role-toggle {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
-.role-button {
-  min-height: 34px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: #d7e1df;
-  cursor: pointer;
-}
-
-.role-button.active {
-  background: #f3c969;
-  color: #162320;
-  font-weight: 800;
+.role-card strong {
+  color: white;
 }
 
 .logout-button {
@@ -154,10 +137,6 @@ select {
   background: #f3c969;
   cursor: pointer;
   font-weight: 800;
-}
-
-.role-card strong {
-  color: white;
 }
 
 .nav-item,
@@ -437,11 +416,6 @@ td strong {
   color: var(--accent-dark);
   font-size: 0.8rem;
   font-weight: 700;
-}
-
-.hidden,
-.panel.hidden {
-  display: none;
 }
 
 .toast {

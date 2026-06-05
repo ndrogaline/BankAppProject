@@ -1,6 +1,6 @@
 # Full Stack Bank Application
 
-A Java Spring Boot + MySQL banking API with a vanilla JavaScript dashboard frontend.
+A Java Spring Boot + MySQL banking API with a React JavaScript dashboard frontend.
 
 ## Features
 
@@ -43,7 +43,7 @@ Password: customer phone
 
 ```text
 backend/   Spring Boot REST API
-frontend/  Static HTML, CSS, and JavaScript client
+frontend/  React + Vite JavaScript client
 ```
 
 ## Database Setup
@@ -95,12 +95,13 @@ From the project root:
 
 ```bash
 cd frontend
-npm start
+npm install
+npm run dev
 ```
 
 Open `http://localhost:5173`.
 
-To close the frontend, press `Control + C` in the terminal where `npm start` is running.
+To close the frontend, press `Control + C` in the terminal where `npm run dev` is running.
 
 If you lost the terminal, find the process using port `5173`:
 
